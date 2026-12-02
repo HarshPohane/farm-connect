@@ -8,17 +8,19 @@
   align-items: center;
   padding: 40px 20px;
   background: #F7FAF7;
+  box-sizing: border-box;
 }
 
 /* Register Box */
 
 .register-box {
-  width: 900px;
+  width: min(900px, 100%);
   display: flex;
   background: #FFFFFF;
   border-radius: 15px;
   overflow: hidden;
   border: 1px solid #dce8dc;
+  box-sizing: border-box;
 }
 
 /* Left Image Section */
@@ -157,10 +159,11 @@
 
 /* Responsive Design */
 
-@media (max-width: 650px) {
+@media (max-width: 760px) {
 
   .register-container {
-    padding: 20px 15px;
+    min-height: auto;
+    padding: 24px 16px;
   }
 
   .register-box {
@@ -170,7 +173,7 @@
 
   .register-image {
     width: 100%;
-    height: 220px;
+    height: clamp(150px, 28vw, 210px);
     padding: 20px;
   }
 
@@ -185,10 +188,37 @@
 
   .register-content {
     width: 100%;
-    padding: 25px 20px;
+    padding: 28px clamp(20px, 5vw, 36px);
   }
 
   .register-content h2 {
     font-size: 25px;
+  }
+}
+
+@media (max-width: 420px) {
+  .register-container {
+    padding: 16px 12px;
+  }
+
+  .register-box {
+    border-radius: 12px;
+  }
+
+  .register-image {
+    height: 145px;
+  }
+
+  .register-content {
+    padding: 24px 18px;
+  }
+
+  .register-content input {
+    min-height: 46px;
+    padding: 11px 12px;
+  }
+
+  .register-btn {
+    min-height: 48px;
   }
 }
